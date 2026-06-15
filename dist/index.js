@@ -2905,7 +2905,7 @@ var TagPage = (opts) => ({
     for (const tag of tags) {
       const slug2 = joinSegments("tags", tag);
       if (existingTagSlugs.has(slug2)) continue;
-      const title = tag === "index" ? i18n(locale).pages.tagContent.tagIndex : opts?.prefixTags ? `${i18n(locale).pages.tagContent.tag}: ${tag}` : tag;
+      const title = tag === "index" ? i18n(locale).pages.tagContent.tagIndex : typeof opts?.prefixTags === "string" ? `${opts.prefixTags}${tag}` : opts?.prefixTags ? `${i18n(locale).pages.tagContent.tag}: ${tag}` : tag;
       virtualPages.push({
         slug: slug2,
         title,

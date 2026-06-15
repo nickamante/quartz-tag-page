@@ -29,11 +29,11 @@ ExternalPlugin.TagPage({
 
 ## Configuration
 
-| Option       | Type      | Default     | Description                                                                     |
-| ------------ | --------- | ----------- | ------------------------------------------------------------------------------- |
-| `sort`       | `SortFn`  | `undefined` | A function to sort the pages with the tag.                                      |
-| `numPages`   | `number`  | `undefined` | The number of pages to show per tag page.                                       |
-| `prefixTags` | `boolean` | `false`     | Whether to prefix generated tag page titles with "Tag: " (e.g. "Tag: recipes"). |
+| Option       | Type                | Default     | Description                                                                                                                                                                                               |
+| ------------ | ------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sort`       | `SortFn`            | `undefined` | A function to sort the pages with the tag.                                                                                                                                                                |
+| `numPages`   | `number`            | `undefined` | The number of pages to show per tag page.                                                                                                                                                                 |
+| `prefixTags` | `boolean \| string` | `false`     | Prefix for generated tag page titles. `true` adds a localized "Tag: " label (e.g. "Tag: recipes"); a string is used as a literal prefix (e.g. `"#"` produces "#recipes"); `false` uses the bare tag name. |
 
 ## Documentation
 

@@ -12,8 +12,13 @@ import type { SortFn } from "./components/PageList";
 export interface TagPageOptions {
   sort?: SortFn;
   numPages?: number;
-  /** Show "Tag: " prefix before tag name in generated titles. Default: false */
-  prefixTags?: boolean;
+  /**
+   * Prefix for generated tag page titles. Default: false
+   * - `false`: bare tag name, e.g. "recipes"
+   * - `true`: localized "Tag: " label, e.g. "Tag: recipes"
+   * - a string: that literal prefix, e.g. "#" produces "#recipes"
+   */
+  prefixTags?: boolean | string;
 }
 
 const tagMatcher: PageMatcher = ({ slug }) => {
@@ -54,9 +59,11 @@ export const TagPage: QuartzPageTypePlugin<TagPageOptions> = (opts) => ({
       const title =
         tag === "index"
           ? i18n(locale).pages.tagContent.tagIndex
-          : opts?.prefixTags
-            ? `${i18n(locale).pages.tagContent.tag}: ${tag}`
-            : tag;
+          : typeof opts?.prefixTags === "string"
+            ? `${opts.prefixTags}${tag}`
+            : opts?.prefixTags
+              ? `${i18n(locale).pages.tagContent.tag}: ${tag}`
+              : tag;
 
       virtualPages.push({
         slug,

@@ -74,4 +74,25 @@ describe("TagPage pageType generate", () => {
     expect(slugs).toContain("tags/listed");
     expect(slugs).not.toContain("tags/secret-only");
   });
+
+  const titleFor = (plugin: ReturnType<typeof TagPage>, slug: string): string | undefined =>
+    generate(plugin, [makeProcessedContent("notes/a", { tags: ["alpha"] })]).find(
+      (p) => p.slug === slug,
+    )?.title;
+
+  it("uses the bare tag name by default", () => {
+    expect(titleFor(TagPage(), "tags/alpha")).toBe("alpha");
+  });
+
+  it("adds a localized label when prefixTags is true", () => {
+    expect(titleFor(TagPage({ prefixTags: true }), "tags/alpha")).toBe("Tag: alpha");
+  });
+
+  it("uses a string prefixTags value as a literal prefix", () => {
+    expect(titleFor(TagPage({ prefixTags: "#" }), "tags/alpha")).toBe("#alpha");
+  });
+
+  it("never prefixes the tag index page", () => {
+    expect(titleFor(TagPage({ prefixTags: "#" }), "tags/index")).toBe("Tag Index");
+  });
 });
